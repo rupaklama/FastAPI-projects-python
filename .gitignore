@@ -1,0 +1,93 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+dist/
+eggs/
+.eggs/
+parts/
+sdist/
+wheels/
+pip-wheel-metadata/
+*.egg-info/
+.installed.cfg
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Virtual environments
+env/
+venv/
+.venv/
+venv.bak/
+ENV/
+env.bak/
+.Python
+
+# Environment files
+.env
+.env.*
+
+# Python tooling caches
+.mypy_cache/
+.pytest_cache/
+.coverage
+.coverage.*
+.cache
+htmlcov/
+.nox/
+.tox/
+.pyre/
+.hypothesis/
+
+# Logs and databases
+*.log
+*.sql
+*.sqlite3
+*.db
+*.db-journal
+
+# IDEs and editors
+.vscode/
+.idea/
+*.sublime-*
+*.swp
+*.iml
+
+# macOS
+.DS_Store
+
+# Node (if front-end present)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp/
+.pnp.js
+
+# Documentation
+docs/_build/
+
+# Static build artifacts
+dist/
+build/
+*.egg-info/
+
+# Docker / Compose local overrides
+docker-compose.override.yml
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
+
+# Misc
+*.pyc
+*~ 
