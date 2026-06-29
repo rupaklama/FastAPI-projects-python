@@ -1,5 +1,6 @@
 # Session is imported from sqlalchemy.orm to manage database operations in a transactional scope.
 from sqlalchemy.orm import Session
+from fastapi import HTTPException, status
 from schemas import UserRequest
 from db.models import DBUser
 from db.hash import Hash
@@ -17,10 +18,15 @@ def get_all_users(db: Session):
 
 def get_user_by_id(db: Session, user_id: int):
     # first() is used to retrieve the first result of the query
-    return db.query(DBUser).filter(DBUser.id == user_id).first()
+    user = db.query(DBUser).filter(DBUser.id == user_id).first()
+    if not user:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
+    return user
 
 def update_user(db: Session, user_id: int, request: UserRequest):
     user = db.query(DBUser).filter(DBUser.id == user_id).first()
+    if not user:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
     user.username = request.username
     user.email = request.email
     user.password = Hash.bcrypt(request.password)
@@ -30,6 +36,8 @@ def update_user(db: Session, user_id: int, request: UserRequest):
 
 def delete_user(db: Session, user_id: int):
     user = db.query(DBUser).filter(DBUser.id == user_id).first()
+    if not user:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
     db.delete(user)
     db.commit()
     return user

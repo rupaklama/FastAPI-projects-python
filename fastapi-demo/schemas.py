@@ -1,5 +1,5 @@
 from pydantic import BaseModel
-# Object model types
+# Model types
 class User(BaseModel):
     id: int
     username: str

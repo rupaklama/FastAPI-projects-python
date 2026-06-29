@@ -4,7 +4,7 @@ from passlib.context import CryptContext
 
 # Use bcrypt_sha256 to safely support passwords longer than bcrypt's 72-byte limit.
 # Keep bcrypt in the context so existing bcrypt hashes still verify.
-pwd_context = CryptContext(schemes=["bcrypt_sha256", "bcrypt"], deprecated="auto")
+pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 class Hash:
     @staticmethod
