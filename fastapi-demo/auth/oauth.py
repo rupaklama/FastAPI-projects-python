@@ -1,10 +1,14 @@
 import os
 from datetime import datetime, timedelta, timezone
 from typing import Optional
-
+from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
-from jose import jwt
+from jose import jwt, JWTError
 from dotenv import load_dotenv
+from sqlalchemy.orm.session import Session
+from db.database import get_db
+# from db.models import DBUser
+from db.db_user import get_user_by_id
 
 # OAuth2 scheme for token extraction from requests
 # This will be used to secure endpoints that require authentication
@@ -25,3 +29,21 @@ def create_access_token(data: dict, expires_delta: Optional[timedelta] = None):
     to_encode.update({"exp": expire})
     encoded_jwt = jwt.encode(to_encode, jwt_secret_key, algorithm=jwt_algorithm)
     return encoded_jwt
+
+
+# Verify and get the current user from the token
+async def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(get_db)):
+    credentials_exception = HTTPException(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        detail="Could not validate credentials"
+    )
+    try:
+        payload = jwt.decode(token, jwt_secret_key, algorithms=[jwt_algorithm])
+        username: str = payload.get("sub")
+        user_id: int = payload.get("id")
+        if username is None or user_id is None:
+            raise credentials_exception
+        user = get_user_by_id(db, user_id)
+        return user
+    except JWTError as exc:
+        raise credentials_exception from exc

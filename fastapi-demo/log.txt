@@ -1,0 +1,2 @@
+[GET /products/all] Fetching all products
+[GET /products/all] Fetching all products

@@ -1,6 +1,7 @@
 from typing import Optional
 
 from fastapi import APIRouter, Form, Response, Header, Cookie
+from custom_log import log
 
 router = APIRouter(
     prefix="/products",
@@ -13,6 +14,7 @@ product = ['watch', 'phone', 'laptop']
 
 @router.get("/all")
 def get_products():
+    log(tag="GET /products/all", message="Fetching all products")
     data = ", ".join(product)
     response = Response(content=data, media_type="text/plain")
     response.set_cookie(key="my_cookie", value="cookie_value")

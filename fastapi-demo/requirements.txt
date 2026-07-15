@@ -6,3 +6,10 @@ bcrypt==4.0.1
 python-multipart
 python-dotenv
 python-jose[cryptography]
+# file uploads
+aiofiles
+# testing
+pytest
+pytest-cov
+requests
+httpx2

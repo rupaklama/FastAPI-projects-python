@@ -16,5 +16,5 @@ def get_token(request: OAuth2PasswordRequestForm = Depends(), db: Session = Depe
     user = db.query(DBUser).filter(DBUser.username == request.username).first()
     if not user or not Hash.verify(request.password, user.password):
         raise HTTPException(status_code=400, detail="Invalid credentials")
-    access_token = create_access_token(data={"sub": user.username})
+    access_token = create_access_token(data={"sub": user.username, "id": user.id})
     return {"access_token": access_token, "token_type": "bearer"}
