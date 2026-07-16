@@ -13,3 +13,6 @@ pytest
 pytest-cov
 requests
 httpx2
+
+# template engine
+jinja2

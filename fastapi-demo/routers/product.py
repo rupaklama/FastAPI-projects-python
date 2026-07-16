@@ -3,6 +3,8 @@ from typing import Optional
 from fastapi import APIRouter, Form, Response, Header, Cookie
 from custom_log import log
 
+import time
+
 router = APIRouter(
     prefix="/products",
     tags=["products"]
@@ -10,10 +12,16 @@ router = APIRouter(
 
 product = ['watch', 'phone', 'laptop']
 
+async def time_consuming_operation():
+    # Simulate a time-consuming operation
+    time.sleep(5)
+    return "Operation completed"
+
 # custom responses for different use cases, such as returning plain text, JSON, or other media types
 
 @router.get("/all")
-def get_products():
+async def get_products():
+    await time_consuming_operation()  
     log(tag="GET /products/all", message="Fetching all products")
     data = ", ".join(product)
     response = Response(content=data, media_type="text/plain")

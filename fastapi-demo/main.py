@@ -1,4 +1,5 @@
 import sys
+import time
 from pathlib import Path
 
 from fastapi import FastAPI
@@ -12,7 +13,7 @@ if str(PROJECT_DIR) not in sys.path:
 UPLOADS_DIR = PROJECT_DIR / "uploads"
 
 from routers import blog_get, blog_post
-from routers import user, article, product, file
+from routers import user, article, product, file, templates
 from auth import authentication
 from exceptions import CustomException
 from fastapi.staticfiles import StaticFiles
@@ -40,8 +41,24 @@ app.include_router(article.router)
 app.include_router(product.router)
 app.include_router(authentication.router)
 app.include_router(file.router)
+app.include_router(templates.router)
 
 app.mount("/uploads", StaticFiles(directory=str(UPLOADS_DIR)), name="uploads")
+
+# custom middleware to log requests and responses
+@app.middleware("http")
+async def log_requests(request, call_next):
+    # Log the request
+    start_time = time.time()
+    print(f"Request: {request.method} {request.url}")
+    
+    response = await call_next(request)
+    # add a custom header to the response with the processing time
+    response.headers["X-Process-Time"] = str(time.time() - start_time)
+    
+    process_time = time.time() - start_time
+    print(f"Response: {response.status_code} completed_in={process_time:.2f}s")
+    return response
 
 # Add CORS middleware
 app.add_middleware(

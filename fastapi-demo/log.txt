@@ -1,2 +1,9 @@
 [GET /products/all] Fetching all products
 [GET /products/all] Fetching all products
+[GET /products/all] Fetching all products
+[GET /products/all] Fetching all products
+[GET /products/all] Fetching all products
+[GET /products/all] Fetching all products
+[GET /products/all] Fetching all products
+[GET /products/all] Fetching all products
+[API] Rendering product template for product_id: 1
